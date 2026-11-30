@@ -7,193 +7,300 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+  <!--
+    SETUP NOTES
+    1. Replace every href="#" marked with  data-site-link  with YOUR OWN website URL.
+       Only link to your own sports analysis site, never to a third-party site.
+    2. Replace "SportsLens" with your real brand name.
+    3. Google Tag Manager container GTM-PXCMGZCG is loaded at the top of <head>.
+    4. Fill in the real About, Contact, Privacy Policy and Terms pages in the footer.
+  -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEGAIN Sports | India's 24/7 Live Sports Hub</title>
-  <meta name="description" content="Predict every over, goal, and matchday moment across Cricket, Football, Kabaddi, and Tennis. Fast onboarding, INR & UPI convenience, and 24/7 IST support.">
+  <title>SportsLens | Cricket, Football &amp; Kabaddi Analysis for Indian Fans</title>
+  <meta name="description" content="Match previews, player stats, and in-depth analysis for cricket, football, kabaddi and tennis. Free stat tools and a just-for-fun prediction game — no money involved.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121b2e;
+      --surface-2: #18233a;
+      --text: #e8edf6;
+      --muted: #9aa7bd;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --border: #24314d;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Poppins", sans-serif; line-height: 1.2; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; }
+    a { color: inherit; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Nav */
+    .navbar { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
+    .btn-primary { background: var(--accent); color: #05210f; }
+    .btn-primary:hover { transform: translateY(-1px); background: #34d36d; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-2); }
+    .btn-small { padding: 8px 16px; font-size: .9rem; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; background:
+      radial-gradient(800px 400px at 80% -10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(700px 400px at 0% 10%, rgba(34,197,94,.15), transparent 60%); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .badge { display: inline-block; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { color: var(--muted); font-size: 1.1rem; max-width: 560px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+    /* Sample stat card in hero */
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .stat-card h3 { font-size: 1rem; color: var(--muted); font-family: "Inter", sans-serif; font-weight: 600; }
+    .matchup { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 16px; font-weight: 600; font-size: 1.1rem; }
+    .stat-row { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; align-items: center; font-size: .9rem; margin-bottom: 10px; }
+    .stat-row span:last-child { text-align: right; }
+    .bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; display: flex; }
+    .bar i { display: block; height: 100%; }
+    .bar .a { background: var(--accent); }
+    .bar .b { background: var(--accent-2); }
+    .card-note { font-size: .8rem; color: var(--muted); margin: 12px 0 0; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .section-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; height: 100%; }
+    .card .icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .card p { color: var(--muted); margin: 0; }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 8px; }
+    .card a.read { display: inline-block; margin-top: 14px; color: var(--accent-2); font-weight: 600; text-decoration: none; }
+    .alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .alt .card { background: var(--bg); }
+
+    /* Fun predictor */
+    .fun-box { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .fun-box { grid-template-columns: 1fr; } }
+    .poll { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .poll-options { display: grid; gap: 10px; margin: 16px 0; }
+    .poll-options button { font: inherit; text-align: left; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .poll-options button:hover, .poll-options button[aria-pressed="true"] { border-color: var(--accent); }
+    .poll-result { min-height: 1.6em; color: var(--accent); font-weight: 600; }
+    .notice { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; }
+    .checklist { list-style: none; padding: 0; margin: 0 0 1em; }
+    .checklist li { padding-left: 28px; position: relative; margin-bottom: 8px; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    /* CTA */
+    .cta { text-align: center; }
+    .cta-box { background: linear-gradient(135deg, rgba(34,197,94,.15), rgba(56,189,248,.15)); border: 1px solid var(--border); border-radius: 20px; padding: 48px 24px; }
+    .cta-box p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
 </head>
 <body>
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="#top" class="logo" aria-label="MEGAIN Sports Home">
-        <span>MEGA<span class="logo-accent">IN</span></span>
-        <span class="logo-tag">SPORTS</span>
-      </a>
-      <nav aria-label="Primary">
-        <a href="https://megatci2.megapari-035012.com/" class="btn btn-nav" data-cta="navbar">Join Now</a>
+      <a href="#top" class="logo">Sports<span>Lens</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#analysis" class="hide-sm">Analysis</a>
+        <a href="#tools" class="hide-sm">Stat Tools</a>
+        <a href="#predict" class="hide-sm">Fan Predictor</a>
+        <a href="#" class="btn btn-primary btn-small" data-site-link>Read Analysis</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
+    <!-- HERO -->
     <section class="hero" aria-labelledby="hero-heading">
-      <img
-        src="assets/hero-stadium.jpg"
-        alt=""
-        aria-hidden="true"
-        class="hero-bg-img"
-        width="1376"
-        height="768"
-        fetchpriority="high"
-      >
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-pitch-lines" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="badge">
-          <span aria-hidden="true">🏟️</span>
-          <span>Live Matchday Access · India</span>
-        </p>
+      <div class="container hero-grid">
+        <div>
+          <p class="badge">🏏 Cricket · ⚽ Football · 🤼 Kabaddi · 🎾 Tennis</p>
+          <h1 id="hero-heading">Understand the game <em>beyond the scoreboard</em></h1>
+          <p class="hero-sub">
+            Match previews, player form guides and easy-to-read stats for Indian sports fans.
+            Written by fans, backed by data, free to read.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" data-site-link>Read Today's Previews →</a>
+            <a href="#tools" class="btn btn-ghost">Explore Stat Tools</a>
+          </div>
+        </div>
 
-        <h1 id="hero-heading">
-          India's Home for <span class="gradient-text">Live&#8209;Action Sports</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Predict every over, goal, and matchday moment across Cricket, Football, Kabaddi, and Tennis — with fast mobile onboarding, live momentum, and 24/7 IST support.
-        </p>
-
-        <ul class="sport-pills" role="list" aria-label="Featured sports">
-          <li class="sport-pill"><span aria-hidden="true">🏏</span> Cricket</li>
-          <li class="sport-pill"><span aria-hidden="true">⚽</span> Football</li>
-          <li class="sport-pill"><span aria-hidden="true">🤼</span> Kabaddi</li>
-          <li class="sport-pill"><span aria-hidden="true">🎾</span> Tennis</li>
-        </ul>
-
-        <a href="https://megatci2.megapari-035012.com/" class="btn btn-primary btn-large pulse" data-cta="hero">
-          <span>Join the Action — It's Free</span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-
+        <aside class="stat-card" aria-label="Sample head-to-head stats">
+          <h3>Sample head-to-head · T20</h3>
+          <div class="matchup"><span>Team A</span><span style="color:var(--muted);font-size:.9rem">vs</span><span>Team B</span></div>
+          <div class="stat-row"><span>9 wins</span><div class="bar"><i class="a" style="width:56%"></i><i class="b" style="width:44%"></i></div><span>7 wins</span></div>
+          <div class="stat-row"><span>168 avg</span><div class="bar"><i class="a" style="width:52%"></i><i class="b" style="width:48%"></i></div><span>155 avg</span></div>
+          <div class="stat-row"><span>8.1 RR</span><div class="bar"><i class="a" style="width:51%"></i><i class="b" style="width:49%"></i></div><span>7.8 RR</span></div>
+          <p class="card-note">Illustrative data. Full head-to-head breakdowns on the site.</p>
+        </aside>
       </div>
     </section>
 
-    <section class="arenas" aria-labelledby="arenas-heading">
+    <!-- ANALYSIS ARTICLES -->
+    <section id="analysis" aria-labelledby="analysis-heading">
       <div class="container">
-        <h2 id="arenas-heading" class="section-title">Every Arena. Every Matchday.</h2>
-
-        <ul class="arenas-grid" role="list">
+        <div class="section-head">
+          <h2 id="analysis-heading">Latest Analysis</h2>
+          <p>Previews, tactical breakdowns and post-match reviews across the sports India loves.</p>
+        </div>
+        <ul class="grid-3">
           <li>
-            <article class="arena-card">
-              <img
-                src="assets/sport-cricket.jpg"
-                alt="Cricket batsman playing an attacking shot under night stadium floodlights"
-                width="1376"
-                height="768"
-                loading="lazy"
-              >
-              <header>
-                <span class="arena-tag">Cricket</span>
-                <h3>T20, ODI &amp; Test Action</h3>
-              </header>
-              <p>Ball-by-ball coverage across India's flagship T20 leagues, bilateral series, and world championships.</p>
+            <article class="card">
+              <span class="tag">Cricket</span>
+              <h3>Why powerplay strike rate decides T20 finals</h3>
+              <p>We looked at five seasons of finals data to see how much the first six overs really matter.</p>
+              <a href="#" class="read" data-site-link>Read article →</a>
             </article>
           </li>
-
           <li>
-            <article class="arena-card">
-              <img
-                src="assets/sport-football.jpg"
-                alt="Football player striking the ball on emerald turf under night stadium floodlights"
-                width="1376"
-                height="768"
-                loading="lazy"
-              >
-              <header>
-                <span class="arena-tag">Football</span>
-                <h3>Premier &amp; Global Leagues</h3>
-              </header>
-              <p>Track every derby, UCL knockout tie, and weekend fixture with instant live momentum updates.</p>
+            <article class="card">
+              <span class="tag">Football</span>
+              <h3>Pressing numbers: who wins the ball back fastest?</h3>
+              <p>A simple guide to PPDA and what it tells you about how teams defend.</p>
+              <a href="#" class="read" data-site-link>Read article →</a>
             </article>
           </li>
-
           <li>
-            <article class="arena-card">
-              <img
-                src="assets/sport-tennis.jpg"
-                alt="Tennis player leaping into a serve under bright arena lights on a blue and emerald court"
-                width="1376"
-                height="768"
-                loading="lazy"
-              >
-              <header>
-                <span class="arena-tag">Tennis</span>
-                <h3>Grand Slams &amp; Night Tours</h3>
-              </header>
-              <p>From championship tiebreaks to ATP and WTA hard-court sessions, stay locked into every set 24/7.</p>
+            <article class="card">
+              <span class="tag">Kabaddi</span>
+              <h3>The raiders with the best success rate this season</h3>
+              <p>Raid points, tackle points and do-or-die raids explained with charts.</p>
+              <a href="#" class="read" data-site-link>Read article →</a>
             </article>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="features" aria-labelledby="features-heading">
+    <!-- STAT TOOLS -->
+    <section id="tools" class="alt" aria-labelledby="tools-heading">
       <div class="container">
-        <h2 id="features-heading" class="section-title">Built for Sports Fans Across India</h2>
-
-        <ul class="features-grid" role="list">
+        <div class="section-head">
+          <h2 id="tools-heading">Free Stat Tools</h2>
+          <p>Dig into the numbers yourself. No sign-up needed.</p>
+        </div>
+        <ul class="grid-3">
           <li>
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">🏏</span>
-              <h3>Cricket &amp; Big Leagues</h3>
-              <p>Stay tuned to every boundary and wicket across T20 leagues, ODI series, Tests, and premier global fixtures.</p>
+            <article class="card">
+              <span class="icon" aria-hidden="true">📊</span>
+              <h3>Player Comparison</h3>
+              <p>Compare batting averages, strike rates, goals or raid points for any two players side by side.</p>
             </article>
           </li>
-
           <li>
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">⚡</span>
-              <h3>60-Second Onboarding</h3>
-              <p>Create your account before the next over starts. Fast mobile setup with zero delays on any device.</p>
+            <article class="card">
+              <span class="icon" aria-hidden="true">🏟️</span>
+              <h3>Venue &amp; Pitch Records</h3>
+              <p>See average scores, toss results and how each ground has played over recent seasons.</p>
             </article>
           </li>
-
           <li>
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">📊</span>
-              <h3>Live Match Speed</h3>
-              <p>Real-time updates, seamless navigation.</p>
-            </article>
-          </li>
-
-          <li>
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">🔒</span>
-              <h3>24/7 IST &amp; Encrypted</h3>
-              <p>Protected with 256-bit security and round-the-clock Indian Standard Time support throughout every tournament.</p>
+            <article class="card">
+              <span class="icon" aria-hidden="true">📈</span>
+              <h3>Form Tracker</h3>
+              <p>Last-10-match form for teams and players, shown in simple charts that are easy to read on mobile.</p>
             </article>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="register" class="cta-banner" aria-labelledby="cta-heading">
-      <div class="cta-glow" aria-hidden="true"></div>
-      <div class="container cta-content">
-        <h2 id="cta-heading">Ready for Kickoff?</h2>
-        <p class="cta-subtitle">Join MEGAIN Sports now and unlock nonstop live sports access across India in seconds.</p>
-        <a href="https://megatci2.megapari-035012.com/" class="btn btn-primary btn-large pulse" data-cta="banner">
-          <span>Join Now — It's Free</span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+    <!-- FUN PREDICTOR (no money) -->
+    <section id="predict" aria-labelledby="predict-heading">
+      <div class="container fun-box">
+        <div>
+          <h2 id="predict-heading">Fan Predictor: just for fun</h2>
+          <p style="color:var(--muted)">Pick who you think will win, see what other fans think, and compare your calls with our analysts.</p>
+          <ul class="checklist">
+            <li>Completely free. No payments, ever</li>
+            <li>No cash prizes and no rewards with money value</li>
+            <li>Bragging rights and a fan leaderboard only</li>
+          </ul>
+          <p class="notice">The Fan Predictor is a free opinion poll for entertainment. It does not involve money or prizes of any kind.</p>
+        </div>
+
+        <div class="poll" aria-live="polite">
+          <span class="tag">Sample poll</span>
+          <h3>Who wins Saturday's match?</h3>
+          <div class="poll-options">
+            <button type="button" data-choice="Team A">Team A</button>
+            <button type="button" data-choice="Team B">Team B</button>
+            <button type="button" data-choice="No result">No result / Tie</button>
+          </div>
+          <p class="poll-result" id="poll-result"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-box">
+          <h2 id="cta-heading">Watch smarter. Talk sport better.</h2>
+          <p>Get match previews, stat breakdowns and fan polls for every big fixture, free on SportsLens.</p>
+          <a href="#" class="btn btn-primary" data-site-link>Visit SportsLens →</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer>
     <div class="container footer-inner">
-      <p class="logo logo-footer">
-        <span>MEGA<span class="logo-accent">IN</span></span>
-        <span class="logo-tag">SPORTS</span>
-      </p>
-      <p class="footer-copy">© 2026 MEGAIN Sports. All rights reserved. · 18+ Only · India</p>
+      <p style="margin:0">© 2026 SportsLens. Sports analysis and statistics for fans. Not affiliated with any league or team.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script>
+    // Sample poll: purely local, nothing is sent anywhere.
+    document.querySelectorAll('.poll-options button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.poll-options button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        document.getElementById('poll-result').textContent =
+          'You picked ' + btn.dataset.choice + '. Thanks for voting! Full fan results on the site.';
+      });
+    });
+  </script>
 </body>
 </html>
