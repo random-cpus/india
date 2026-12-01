@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MEGAIN Sports">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#070b14"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="url(#g)" opacity="0.22" stroke="#34d399" stroke-width="2.5"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Poppins, Inter, Arial, sans-serif" font-weight="800" font-size="28" fill="#f3f6fb">M<tspan fill="#34d399">I</tspan></text>
+</svg>
